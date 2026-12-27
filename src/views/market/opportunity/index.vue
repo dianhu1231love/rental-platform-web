@@ -2,7 +2,7 @@
 <script setup lang="ts">
 defineOptions({ name: 'OpportunityManage' })
 
-import { computed, onMounted, reactive, ref, watch } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus'
 import { codeToText, regionData } from 'element-china-area-data'
 import {
@@ -250,12 +250,10 @@ function stageByStatus(status: OpportunityStatus): number {
   return 20
 }
 
-watch(
-  () => form.status,
-  (status) => {
-    form.stage = stageByStatus(status)
-  },
-)
+/** 用户切换状态时联动阶段；跟进中回到默认 20 后允许继续手工调整 */
+function handleStatusChange(status: OpportunityStatus): void {
+  form.stage = stageByStatus(status)
+}
 
 /** 选择客户后自动带出客户名称、主要联系人与联系电话 */
 function handleCustomerChange(id: string): void {
@@ -633,7 +631,7 @@ onMounted(async () => {
           </el-col>
           <el-col :span="12">
             <el-form-item :label="$t('opportunity.status')" prop="status">
-              <el-select v-model="form.status" style="width: 100%">
+              <el-select v-model="form.status" style="width: 100%" @change="handleStatusChange">
                 <el-option
                   v-for="o in STATUS_OPTIONS"
                   :key="o.value"
@@ -646,8 +644,17 @@ onMounted(async () => {
         </el-row>
         <el-row :gutter="16">
           <el-col :span="12">
-            <el-form-item :label="$t('opportunity.stage')">
-              <el-input :model-value="form.stage" disabled />
+            <el-form-item :label="$t('opportunity.stage')" prop="stage">
+              <el-input-number
+                v-model="form.stage"
+                :min="0"
+                :max="100"
+                :step="10"
+                :disabled="form.status !== 'following'"
+                controls-position="right"
+                style="width: 100%"
+              />
+              <div class="form-tip">{{ $t('opportunity.stageTip') }}</div>
             </el-form-item>
           </el-col>
           <el-col :span="12">

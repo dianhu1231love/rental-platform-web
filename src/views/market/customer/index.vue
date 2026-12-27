@@ -304,6 +304,8 @@ async function handleSave(): Promise<void> {
 
 /** 启停客户（失败时回滚开关状态） */
 async function handleToggleStatus(row: Customer): Promise<void> {
+  // Element Plus 在异步数据回填时可能先触发一次没有业务主键的 change。
+  if (!row.id) return
   try {
     await updateCustomerStatus(row.id, row.status)
     ElMessage.success(t('common.success'))

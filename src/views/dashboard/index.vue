@@ -93,43 +93,35 @@ onMounted(loadAll)
     <template v-if="!errorMessage">
       <StatCards :stats="stats" />
 
-      <el-row :gutter="16" class="dashboard-row">
-        <el-col :xs="24" :lg="12">
-          <el-card class="page-card">
-            <template #header>
-              <span class="card-title">{{ $t('dashboard.paymentTrend') }}</span>
-            </template>
-            <PaymentTrendChart v-if="trend" :data="trend" />
-          </el-card>
-        </el-col>
-        <el-col :xs="24" :lg="12">
-          <el-card class="page-card">
-            <template #header>
-              <span class="card-title">{{ $t('dashboard.hoursStat') }}</span>
-            </template>
-            <HoursChart v-if="hours" :data="hours" />
-          </el-card>
-        </el-col>
-      </el-row>
+      <div class="dashboard-row">
+        <el-card class="page-card dashboard-panel dashboard-panel--half">
+          <template #header>
+            <span class="card-title">{{ $t('dashboard.paymentTrend') }}</span>
+          </template>
+          <PaymentTrendChart v-if="trend" :data="trend" />
+        </el-card>
+        <el-card class="page-card dashboard-panel dashboard-panel--half">
+          <template #header>
+            <span class="card-title">{{ $t('dashboard.hoursStat') }}</span>
+          </template>
+          <HoursChart v-if="hours" :data="hours" />
+        </el-card>
+      </div>
 
-      <el-row :gutter="16" class="dashboard-row">
-        <el-col :xs="24" :lg="14" class="dashboard-col">
-          <el-card class="page-card dashboard-card">
-            <template #header>
-              <span class="card-title">{{ $t('dashboard.equipmentBoard') }}</span>
-            </template>
-            <EquipmentBoard v-if="equipment" :data="equipment" />
-          </el-card>
-        </el-col>
-        <el-col :xs="24" :lg="10" class="dashboard-col">
-          <el-card class="page-card dashboard-card">
-            <template #header>
-              <span class="card-title">{{ $t('dashboard.todos') }}</span>
-            </template>
-            <TodoList :todos="todos" @handled="handleTodoHandled" />
-          </el-card>
-        </el-col>
-      </el-row>
+      <div class="dashboard-row">
+        <el-card class="page-card dashboard-panel dashboard-panel--wide">
+          <template #header>
+            <span class="card-title">{{ $t('dashboard.equipmentBoard') }}</span>
+          </template>
+          <EquipmentBoard v-if="equipment" :data="equipment" />
+        </el-card>
+        <el-card class="page-card dashboard-panel dashboard-panel--narrow">
+          <template #header>
+            <span class="card-title">{{ $t('dashboard.todos') }}</span>
+          </template>
+          <TodoList :todos="todos" @handled="handleTodoHandled" />
+        </el-card>
+      </div>
     </template>
   </div>
 </template>
@@ -139,6 +131,8 @@ onMounted(loadAll)
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   margin-bottom: 16px;
 
   h2 {
@@ -153,14 +147,11 @@ onMounted(loadAll)
 }
 
 .dashboard-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 16px;
   margin-top: 16px;
-
-  /* 窄屏下列堆叠时，Element Plus gutter 只产生水平间距，需补充垂直间距 */
-  :deep(.el-col + .el-col) {
-    @media (width <= 1199px) {
-      margin-top: 16px;
-    }
-  }
 }
 
 .card-title {
@@ -172,22 +163,27 @@ onMounted(loadAll)
   margin-top: 12px;
 }
 
-/* 设备看板与待办卡片等高，内容区弹性填满 */
-.dashboard-col {
+.dashboard-panel {
   display: flex;
+  flex-direction: column;
+  min-width: min(100%, 320px);
+  flex: 1 1 420px;
 
-  .dashboard-card {
+  :deep(.el-card__body) {
     flex: 1;
     display: flex;
     flex-direction: column;
     min-height: 0;
-
-    :deep(.el-card__body) {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
   }
+}
+
+.dashboard-panel--wide {
+  flex-grow: 7;
+  flex-basis: 520px;
+}
+
+.dashboard-panel--narrow {
+  flex-grow: 5;
+  flex-basis: 360px;
 }
 </style>

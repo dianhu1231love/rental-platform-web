@@ -602,7 +602,7 @@ export interface Opportunity {
   address: string
   /** 信息状态 */
   status: OpportunityStatus
-  /** 信息阶段：新增 20，赢单 100，丢单/流单 0 */
+  /** 信息阶段：跟进中默认 20 且可调整，赢单固定 100，丢单/流单固定 0 */
   stage: number
   /** 预计租期（手动填写，如 12个月） */
   leaseTerm: string

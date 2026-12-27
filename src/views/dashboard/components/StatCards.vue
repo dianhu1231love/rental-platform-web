@@ -8,8 +8,8 @@ defineProps<{ stats: StatCard[] }>()
 </script>
 
 <template>
-  <el-row :gutter="16">
-    <el-col v-for="item in stats" :key="item.key" :xs="12" :sm="12" :md="8" :lg="4">
+  <div class="stats-grid">
+    <div v-for="item in stats" :key="item.key" class="stat-cell">
       <div class="stat-card">
         <div class="stat-icon" :style="{ background: `${item.color}1a`, color: item.color }">
           <el-icon :size="24"><component :is="item.icon" /></el-icon>
@@ -36,12 +36,51 @@ defineProps<{ stats: StatCard[] }>()
           </div>
         </div>
       </div>
-    </el-col>
-  </el-row>
+    </div>
+  </div>
 </template>
 
 <style lang="scss" scoped>
+.stats-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.stat-cell {
+  flex: 1 1 220px;
+  min-width: min(100%, 220px);
+  display: flex;
+}
+
+@media (width >= 1200px) {
+  .stat-cell {
+    flex-basis: calc(16.6667% - 14px);
+    min-width: 0;
+  }
+}
+
+@media (width <= 1199px) {
+  .stat-cell {
+    flex-basis: calc(33.3333% - 11px);
+    min-width: 0;
+  }
+}
+
+@media (width <= 700px) {
+  .stat-cell {
+    flex-basis: calc(50% - 8px);
+  }
+}
+
+@media (width <= 460px) {
+  .stat-cell {
+    flex-basis: 100%;
+  }
+}
+
 .stat-card {
+  width: 100%;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -49,7 +88,6 @@ defineProps<{ stats: StatCard[] }>()
   border-radius: 10px;
   background: #fff;
   border: 1px solid #e6eefb;
-  margin-bottom: 16px;
   box-shadow: 0 2px 10px rgb(31 60 120 / 6%);
   transition:
     transform 0.2s,

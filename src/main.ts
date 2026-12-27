@@ -17,6 +17,7 @@ import permissionDirective from './directives/permission'
 import SmartTable from './components/SmartTable.vue'
 import '@/permission'
 import '@/assets/styles/index.scss'
+import { startVersionWatcher } from '@/utils/version'
 
 NProgress.configure({ showSpinner: false })
 
@@ -35,3 +36,4 @@ for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
 }
 
 app.mount('#app')
+startVersionWatcher()

@@ -204,6 +204,7 @@ async function handleSave(): Promise<void> {
 
 /** 启停租户（失败时回滚开关状态） */
 async function handleToggleStatus(row: Tenant): Promise<void> {
+  if (!row.id) return
   try {
     await updateTenantStatus(row.id, row.status)
     ElMessage.success(t('common.success'))

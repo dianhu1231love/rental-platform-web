@@ -1273,8 +1273,8 @@ const routes: MockRoute[] = [
         addressDetail: input.addressDetail || '',
         address: input.address || '',
         status: input.status,
-        // 信息阶段：新增固定 20，由前端按状态联动（赢单 100，丢单/流单 0）
-        stage: input.stage || 20,
+        // 跟进中默认 20 且允许调整；赢单 100，丢单/流单 0。
+        stage: input.stage ?? 20,
         leaseTerm: input.leaseTerm || '',
         leaseMode: input.leaseMode || 'month',
         estimatedIncome: input.estimatedIncome || 0,
@@ -1639,6 +1639,15 @@ export function createMockAdapter() {
     const method = (config.method || 'get').toLowerCase()
     const rawUrl = config.url || ''
     const url = rawUrl.startsWith(PREFIX) ? rawUrl.slice(PREFIX.length) : rawUrl
+
+    // Axios 会在进入适配器前把 JSON 请求体序列化为字符串，Mock 路由统一按对象处理。
+    if (typeof config.data === 'string' && config.data.trim()) {
+      try {
+        config.data = JSON.parse(config.data)
+      } catch {
+        // 非 JSON 请求体保持原样。
+      }
+    }
 
     for (const route of routes) {
       const match = url.match(route.pattern)

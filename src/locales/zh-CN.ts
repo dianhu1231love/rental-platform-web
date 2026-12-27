@@ -168,7 +168,7 @@ export default {
     status: '信息状态',
     statusPlaceholder: '请选择信息状态',
     stage: '信息阶段',
-    stageTip: '新增 20；赢单 100；丢单/流单 0（随状态自动切换）',
+    stageTip: '跟进中可调整 0～100；赢单固定 100；丢单/流单固定 0',
     leaseTerm: '预计租期',
     leaseTermPlaceholder: '如：12个月 / 3年',
     leaseMode: '租赁模式',

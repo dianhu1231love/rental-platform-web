@@ -169,7 +169,7 @@ export default {
     status: 'Status',
     statusPlaceholder: 'Select status',
     stage: 'Stage',
-    stageTip: 'New: 20; Won: 100; Lost/Dropped: 0 (auto by status)',
+    stageTip: 'Editable 0–100 while following; Won is fixed at 100; Lost/Dropped at 0',
     leaseTerm: 'Est. Lease Term',
     leaseTermPlaceholder: 'e.g. 12 months / 3 years',
     leaseMode: 'Lease Mode',

@@ -210,6 +210,7 @@ async function handleSave(): Promise<void> {
 
 /** 启停角色（失败时回滚开关状态） */
 async function handleToggleStatus(role: Role): Promise<void> {
+  if (!role.id) return
   try {
     await updateRole(role.id, { status: role.status })
     ElMessage.success(t('common.success'))

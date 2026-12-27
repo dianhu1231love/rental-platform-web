@@ -51,6 +51,38 @@ a {
   box-shadow: 0 2px 10px rgb(31 60 120 / 6%);
 }
 
+/* 弹窗表单采用弹性列：宽屏并排，视口变窄时自动收缩并换行。 */
+.el-dialog .el-row {
+  align-items: stretch;
+}
+
+.el-dialog .el-col {
+  min-width: 0;
+}
+
+.el-dialog {
+  max-width: calc(100vw - 32px);
+}
+
+@media (width <= 992px) {
+  .el-dialog .el-col.el-col-4,
+  .el-dialog .el-col.el-col-6,
+  .el-dialog .el-col.el-col-8 {
+    flex: 1 1 45%;
+    max-width: 50%;
+  }
+}
+
+@media (width <= 640px) {
+  .el-dialog .el-col.el-col-4,
+  .el-dialog .el-col.el-col-6,
+  .el-dialog .el-col.el-col-8,
+  .el-dialog .el-col.el-col-12 {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
 /* Element Plus 卡片 */
 .el-card {
   --el-card-border-color: #e6eefb;
